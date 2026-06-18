@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Getting Into AI: A Starting Map Built Around His Strengths</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: #0d0d0d; color: #e8e0d0; line-height: 1.75; font-size: 17px; }
+
+  .hero { position: relative; background: linear-gradient(160deg, #001a14 0%, #0d0d0d 60%); border-bottom: 2px solid #00806a; padding: 80px 24px 60px; text-align: center; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,128,106,0.25) 0%, transparent 70%); }
+  .hero-eyebrow { position: relative; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #33cc99; margin-bottom: 18px; }
+  .hero h1 { position: relative; font-size: clamp(32px, 6vw, 60px); font-weight: 700; line-height: 1.1; color: #fff; max-width: 900px; margin: 0 auto 20px; }
+  .hero h1 span { color: #44ddaa; }
+  .hero-sub { position: relative; font-size: 18px; color: #aaa; max-width: 700px; margin: 0 auto 36px; font-style: italic; }
+  .hero-meta { position: relative; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #666; }
+
+  .stat-bar { background: #00806a; }
+  .stat-bar-inner { display: flex; flex-wrap: wrap; }
+  .stat-item { flex: 1 1 180px; padding: 20px 28px; border-right: 1px solid rgba(255,255,255,0.15); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { display: block; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 26px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .stat-label { display: block; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-top: 5px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .exec-summary { background: #111; border-left: 4px solid #00806a; padding: 36px 40px; margin: 48px 0; border-radius: 0 4px 4px 0; }
+  .exec-summary h2 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #33cc99; margin-bottom: 16px; }
+  .exec-summary p { font-size: 18px; color: #ddd; line-height: 1.8; margin-bottom: 16px; }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  .section { margin: 56px 0; }
+  .section-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #33cc99; margin-bottom: 10px; }
+  .section h2 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 24px; line-height: 1.2; border-bottom: 1px solid #222; padding-bottom: 16px; }
+  .section p { color: #ccc; margin-bottom: 20px; }
+  .section h3.sub { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 18px; color: #fff; margin: 28px 0 12px; letter-spacing: 0.5px; }
+
+  .pull-quote { border-left: 3px solid #44ddaa; padding: 16px 24px; margin: 32px 0; background: rgba(0,128,106,0.12); border-radius: 0 4px 4px 0; }
+  .pull-quote p { font-size: 20px !important; color: #b0f0dc !important; font-style: italic; margin: 0 !important; line-height: 1.5; }
+  .pull-quote cite { display: block; font-size: 12px; font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #33cc99; margin-top: 10px; font-style: normal; }
+
+  .highlight-box { background: linear-gradient(135deg, #001a14, #000d0a); border: 1px solid #00806a; border-radius: 6px; padding: 28px 32px; margin: 32px 0; }
+  .highlight-box h3 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #66eebb; margin-bottom: 14px; }
+  .highlight-box ul { list-style: none; padding: 0; }
+  .highlight-box ul li { padding: 7px 0 7px 22px; position: relative; color: #ddd; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 15px; }
+  .highlight-box ul li:last-child { border-bottom: none; }
+  .highlight-box ul li::before { content: '▸'; position: absolute; left: 0; color: #33cc99; }
+
+  .step-card { background: #111; border: 1px solid #222; border-top: 3px solid #00806a; border-radius: 6px; padding: 24px 28px; margin: 20px 0; }
+  .step-card .num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #33cc99; margin-bottom: 8px; }
+  .step-card h3 { font-size: 21px; color: #fff; margin-bottom: 10px; }
+  .step-card p { color: #ccc; font-size: 15px; margin-bottom: 10px; }
+  .step-card .try { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #88ddc0; background: rgba(0,128,106,0.12); border-radius: 4px; padding: 10px 14px; display: block; }
+
+  .report-image { margin: 32px 0; text-align: center; }
+  .report-image img { max-width: 100%; border-radius: 4px; border: 1px solid #333; }
+  .report-image figcaption { font-size: 12px; color: #666; font-family: 'Helvetica Neue', Arial, sans-serif; margin-top: 10px; font-style: italic; }
+
+  .warning-box { background: rgba(255,170,0,0.07); border: 1px solid rgba(255,170,0,0.3); border-left: 4px solid #ffaa00; border-radius: 0 4px 4px 0; padding: 20px 24px; margin: 32px 0; }
+  .warning-box h3 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #ffaa00; margin-bottom: 8px; }
+  .warning-box p { color: #ddc !important; font-size: 15px !important; margin: 0 !important; }
+
+  .references { background: #0a0a0a; border-top: 1px solid #222; padding: 48px 0; margin-top: 64px; }
+  .references h2 { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #555; margin-bottom: 24px; }
+  .ref-list { columns: 2; column-gap: 32px; list-style: none; }
+  .ref-list li { font-size: 13px; color: #555; margin-bottom: 10px; break-inside: avoid; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .ref-list a { color: #666; text-decoration: none; }
+  .ref-list a:hover { color: #33cc99; }
+
+  footer { text-align: center; padding: 24px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 1px; color: #444; border-top: 1px solid #1a1a1a; }
+
+  .hl { background: rgba(0,128,106,0.3); color: #99f0d4; padding: 1px 5px; border-radius: 2px; }
+  .hl-gold { background: rgba(255,170,0,0.15); color: #ffd070; padding: 1px 5px; border-radius: 2px; }
+
+  @media (max-width: 600px) { .ref-list { columns: 1; } .exec-summary { padding: 24px 20px; } .section h2 { font-size: 24px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Research Report  |  June 2026  |  14 Sources</div>
+  <h1>Getting Into AI:<br><span>A Starting Map Built Around His Strengths</span></h1>
+  <p class="hero-sub">Concrete first activities for a verbal, book-smart 25-year-old gamer who has never been introduced to AI -- aimed at curiosity and confidence, not pressure.</p>
+  <div class="hero-meta">
+    <span>Prepared: June 18, 2026</span>
+    <span>Goal: Hobby + Confidence</span>
+    <span>Learning Style: Mixed</span>
+  </div>
+</div>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item"><span class="stat-number">50%+</span><span class="stat-label">Game studios now use AI in development</span></div>
+    <div class="stat-item"><span class="stat-number">$0</span><span class="stat-label">Cost to start with free tools</span></div>
+    <div class="stat-item"><span class="stat-number">0 lines</span><span class="stat-label">Of code needed to begin</span></div>
+    <div class="stat-item"><span class="stat-number">Hours</span><span class="stat-label">From idea to a playable result</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="exec-summary">
+    <h2>The Short Version</h2>
+    <p>This young man already has three of the most useful traits a person can bring to AI: <span class="hl">strong reading recall</span>, <span class="hl">verbal ability</span>, and a deep, genuine love of video games. He does not need to "become technical" to start. He needs a doorway that feels like play, runs on predictable structure, and rewards him fast.</p>
+    <p>The best on-ramp connects directly to what he already loves. <span class="hl-gold">AI is now woven into the games he plays</span> -- it controls enemies, generates worlds, and powers the characters he talks to. Starting there turns an abstract topic into something he can already see and feel. From that hook, the path widens naturally: chatting with an AI assistant, then directing one to help build a tiny game of his own.</p>
+    <p>Everything below is a concrete activity he can try this week, ordered from gentlest to most ambitious. None require coding. None require spending money. The whole approach leans on what the research shows works best for autistic learners: predictability, clear steps, visible rewards, and a strong personal interest as the engine.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why This Works</div>
+    <h2>Start Where He Already Lives: Games</h2>
+    <p>Here is the part that makes this easy. He does not have to leave his favorite world to find AI -- it is already inside it. The enemies that chase him, the worlds that feel endless, the characters that talk back: a huge amount of that is AI doing its job.</p>
+    <p>Modern games use AI to make non-player characters that <span class="hl">learn and adapt</span> instead of repeating the same scripted moves [8][9]. The "Nemesis System" in Middle-earth: Shadow of Mordor lets enemies remember past fights with the player and change how they behave next time [11]. Games like No Man's Sky use a technique called procedural generation, where algorithms build entire planets, creatures, and biomes on the fly so every playthrough is different [12][16]. More than half of game development companies now use generative AI somewhere in their process [11].</p>
+    <p>This matters for a learner who remembers a lot from reading. You can hand him short, well-written explanations of how the AI in a specific game works, and his recall becomes a superpower. He is not memorizing dry theory -- he is collecting lore about systems he already cares about.</p>
+    <div class="pull-quote">
+      <p>"Each ghost had its own behavior pattern, showcasing an early form of personality and strategy in AI opponents."</p>
+      <cite>On Pac-Man, RocketMe Up AI, Reference 15</cite>
+    </div>
+    <p>A great first conversation is simply: "Did you know the ghosts in Pac-Man each have a different personality? One always chases you, one tries to cut you off." That single fact reframes AI from a scary buzzword into something he has been interacting with for years.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why The Fit Is Strong</div>
+    <h2>His Traits Line Up With How AI Learning Works Best</h2>
+    <p>Research on technology and autism keeps landing on the same point: digital tools work well partly because they offer <span class="hl">predictability and structure</span>, which helps many autistic people feel secure because they know what to expect [19]. AI tools, especially the chat-based and no-code kind, are built around exactly that kind of clear, repeatable interaction.</p>
+    <p>The same research notes that games are effective teaching tools for autistic learners specifically because of <span class="hl-gold">points, levels, and rewards</span> -- the feedback loops that make progress visible [19]. The activities in this report are chosen to keep that loop intact: try a thing, see a result, feel the win.</p>
+    <div class="highlight-box">
+      <h3>His Strengths As AI Assets</h3>
+      <ul>
+        <li><strong>Strong reading recall.</strong> Turns short written guides into retained, usable knowledge. Great for learning how systems work.</li>
+        <li><strong>Verbal ability.</strong> Modern AI is driven by conversation. Talking to it clearly is the core skill, and he already has it.</li>
+        <li><strong>Love of video games.</strong> A built-in, durable motivation engine. The topic he will not get bored of.</li>
+        <li><strong>Comfort with structure.</strong> No-code and chat tools reward step-by-step, predictable interaction.</li>
+      </ul>
+    </div>
+    <div class="warning-box">
+      <h3>A Note On Pacing</h3>
+      <p>Introduce one tool at a time and let it become familiar before adding the next. Structured teaching for autistic adults works best when each step is mastered before moving on, and when a preferred activity (gaming) is used as the natural reward for trying something new [18][25]. Skipping ahead tends to backfire.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Activities</div>
+    <h2>Concrete Things He Can Try, Gentlest First</h2>
+    <p>Each step below is self-contained. He can stop at any one of them and still have gotten something real out of it. There is no requirement to reach the end.</p>
+
+    <div class="step-card">
+      <div class="num">Step 1  |  Lowest Effort</div>
+      <h3>Spot the AI in his own games</h3>
+      <p>No new tools at all. Just a new way of looking at what he already plays. Pick one of his favorite games and learn together how its AI works -- the enemy behavior, the world generation, the dialogue. This uses his reading recall and his game knowledge at the same time.</p>
+      <span class="try">Try this: Read one short article about AI in a game he loves, then have him explain it back to you in his own words. His recall makes him good at this, which builds confidence right away.</span>
+    </div>
+
+    <div class="step-card">
+      <div class="num">Step 2  |  First Real Tool</div>
+      <h3>Have a conversation with an AI assistant</h3>
+      <p>Free chat tools like ChatGPT or Claude let him simply talk to an AI. Because he is verbal and curious, this plays to his strengths. The first prompts should be pure fun and tied to games: "Make up a boss fight for a fire-themed level," or "Quiz me about Zelda lore."</p>
+      <span class="try">Try this: Let him ask the AI to build a quiz about his favorite game, then take the quiz. Points and a score give him the reward loop that research shows keeps autistic learners engaged [19].</span>
+    </div>
+
+    <div class="step-card">
+      <div class="num">Step 3  |  Creating, Not Just Using</div>
+      <h3>Make AI art and characters for an imaginary game</h3>
+      <p>Free image tools let him type a description and get back artwork. "A cozy blue-and-purple forest with a glowing mushroom" becomes a real picture. This is creation with instant visual payoff and zero technical barrier -- he describes, the AI draws.</p>
+      <span class="try">Try this: Have him design a character or world for a game that does not exist yet. Print the results. He is now making things with AI, not just talking to it.</span>
+    </div>
+
+    <div class="step-card">
+      <div class="num">Step 4  |  Structured Building</div>
+      <h3>Build a tiny game in Scratch with an AI helper</h3>
+      <p>Scratch is a free, block-based tool built for beginners -- you snap colored blocks together instead of writing code [30]. There are even AI extensions like Machine Learning for Kids that let a project recognize faces or adapt difficulty [26]. Start absurdly small: a clicker game where you tap falling objects for points [30].</p>
+      <span class="try">Try this: Build one tiny loop -- a sprite that moves and a score that goes up. Finishing one complete, working thing matters more than making it big.</span>
+    </div>
+
+    <div class="step-card">
+      <div class="num">Step 5  |  The Ambitious Stretch</div>
+      <h3>Direct an AI to build a playable game from plain English</h3>
+      <p>As of 2026, "vibe coding" tools let a person describe a game in plain language and get back something playable, often within hours, with no traditional coding [27]. The honest framing for him: <span class="hl">he becomes the director, and the AI is the junior developer who builds what he asks for</span> [27]. His verbal clarity is exactly the skill this rewards.</p>
+      <span class="try">Try this: Pick one dead-simple idea (a character that jumps on platforms) and break it into tiny instructions: "make it fall with gravity," "make it jump on a platform," "add a score" [28]. One piece at a time.</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">From Hobby To Confidence</div>
+    <h2>Where This Can Quietly Lead</h2>
+    <p>The goal here is interest and confidence, not a forced career plan. But it is worth knowing the doors that open on their own. Directing AI to build things, describing ideas clearly, and understanding how game systems work are the exact foundations that the game industry now hires for [11]. A finished tiny game -- even a five-minute one -- <span class="hl-gold">changes how a person sees themselves and how others see them</span> [31].</p>
+    <p>There is also a real independence angle. The same AI assistant he uses for game quizzes can help him draft a message, plan out a task at the gym, or break a big errand into steps. The research on autism and technology repeatedly points to tools like this supporting daily living, task management, and self-advocacy [23][24]. The gaming hook gets him in the door; the life skills can follow without any pressure.</p>
+    <p>If he wants to keep going, the natural next interests are narrow and deep, which suits him: learning one game engine, getting good at writing clear AI prompts, or studying how one specific AI system in games actually works. Depth over breadth. Let his interests pick the direction.</p>
+    <div class="highlight-box">
+      <h3>Simple Principles To Keep It Working</h3>
+      <ul>
+        <li><strong>Anchor everything to games</strong> at the start. It is the motivation engine.</li>
+        <li><strong>One tool at a time.</strong> Let each become familiar before adding the next.</li>
+        <li><strong>Keep wins visible and fast.</strong> Scores, finished pictures, a working sprite.</li>
+        <li><strong>Use gaming as the reward</strong> for trying a new step, not as something AI replaces.</li>
+        <li><strong>Let him teach it back.</strong> His recall makes explaining a strength and a confidence builder.</li>
+        <li><strong>Finished beats big.</strong> One small completed thing is worth more than a grand unfinished one.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="references">
+  <div class="container">
+    <h2>Sources &amp; References</h2>
+    <ol class="ref-list">
+      <li>[8] <a href="https://medium.com/technology-buzz/the-evolution-of-ai-in-gaming-from-npcs-to-procedural-content-generation-2b8ac0d7db90" target="_blank">The Evolution of AI in Gaming -- Medium / Technology Buzz</a></li>
+      <li>[9] <a href="https://gamespace.com/all-articles/news/the-future-of-gaming-exploring-ai-and-procedural-generation-in-game-development/" target="_blank">The Future of Gaming: AI and Procedural Generation -- GameSpace</a></li>
+      <li>[11] <a href="https://www.captechu.edu/blog/ai-in-video-game-development" target="_blank">AI in Video Game Development -- Capitol Technology University</a></li>
+      <li>[12] <a href="https://medium.com/@furisticstudio/ai-and-procedural-generation-37563ba149bc" target="_blank">AI and Procedural Generation -- Medium / Furisticstudio</a></li>
+      <li>[15] <a href="https://medium.com/@RocketMeUpAI/the-evolution-of-ai-in-gaming-from-npcs-to-procedural-generation-d96ebad8d4e6" target="_blank">The Evolution of AI in Gaming -- RocketMe Up AI</a></li>
+      <li>[16] <a href="https://www.lenovo.com/us/en/gaming/ai-in-gaming/ai-and-npcs/" target="_blank">How Does AI Change What NPCs Do? -- Lenovo</a></li>
+      <li>[18] <a href="https://autisminternetmodules.org/m/1203" target="_blank">Structured Teaching -- Autism Internet Modules</a></li>
+      <li>[19] <a href="https://behavioral-innovations.com/blog/autism-and-technology/" target="_blank">Autism and Technology -- Behavioral Innovations</a></li>
+      <li>[23] <a href="https://www.gratefulcareaba.com/blog/using-technology-for-autism-support" target="_blank">Using Technology for Autism Support -- Grateful Care ABA</a></li>
+      <li>[24] <a href="https://www.littleraysaba.com/blog/technology-assisted-learning-for-autism" target="_blank">Technology-Assisted Learning for Autism -- Little Rays ABA</a></li>
+      <li>[25] <a href="https://files.eric.ed.gov/fulltext/EJ1230708.pdf" target="_blank">Practical Teaching Strategies for Students with Autism -- ERIC</a></li>
+      <li>[26] <a href="https://www.codingal.com/coding-for-kids/blog/ai-and-scratch/" target="_blank">Using AI to Animate with Scratch -- Codingal</a></li>
+      <li>[27] <a href="https://howworks.ai/blog/how-to-make-a-game-with-ai" target="_blank">How to Make a Game with AI: Beginner's Guide (2026) -- HowWorks</a></li>
+      <li>[28] <a href="https://breakingac.com/news/2025/dec/01/how-to-make-a-playable-game-with-ai-no-code-needed/" target="_blank">How to Make a Playable Game with AI (No Code) -- Breaking AC</a></li>
+      <li>[30] <a href="https://www.idtech.com/blog/how-to-create-a-game-on-scratch-a-tutorial-for-beginners" target="_blank">How to Make a Game on Scratch -- iD Tech</a></li>
+      <li>[31] <a href="https://gamineai.com/blog/how-to-create-a-game-with-ai-no-coding-2026" target="_blank">How to Create a Game with AI (No Coding) 2026 -- GamineAI</a></li>
+    </ol>
+  </div>
+</div>
+
+<footer>Research Report  |  June 18, 2026  |  14 Sources  |  Built around his strengths, not around AI</footer>
+
+</body>
+</html>
